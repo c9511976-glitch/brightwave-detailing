@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrightWave Mobile Detailing | Boise, Idaho (Demo)</title>
+  <meta
+    name="description"
+    content="Mobile car detailing in Boise, Idaho. Interior detailing, exterior wash & wax, and full detail packages brought right to your driveway."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-dark: #0f141c;
+      --bg-dark-card: #18202c;
+      --bg-white: #ffffff;
+      --bg-soft: #f4f7fb;
+      --text-dark: #111827;
+      --text-muted: #4b5563;
+      --text-light: #f9fafb;
+      --text-light-muted: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e5e7eb;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(15, 20, 28, 0.08);
+      --max-w: 1120px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 76px 0;
+      scroll-margin-top: 76px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 44px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--text-dark);
+      border-color: #d1d5db;
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 20, 28, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--text-light-muted);
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      min-height: 40px;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      color: #ffffff !important;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      color: #ffffff;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(37, 99, 235, 0.28), transparent 46%),
+        radial-gradient(circle at 12% 85%, rgba(56, 189, 248, 0.14), transparent 40%),
+        var(--bg-dark);
+      color: var(--text-light);
+      padding: 72px 0 84px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #bfdbfe;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 4.8vw, 3.35rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-sub {
+      margin: 0 0 28px;
+      font-size: 1.08rem;
+      color: var(--text-light-muted);
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.88rem;
+      color: var(--text-light-muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-card-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-light-muted);
+    }
+
+    /* Services / Pricing */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 35%);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -13px;
+      right: 22px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .price-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+
+    .price-desc {
+      margin: 0 0 18px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .price-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .price-amount strong {
+      font-size: 2.3rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .price-amount span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0 0 26px;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      flex-grow: 1;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.93rem;
+      color: #374151;
+    }
+
+    .check-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .price-note {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 22px;
+    }
+
+    /* Why Us */
+    .soft-section {
+      background: var(--bg-soft);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .review-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .stars {
+      color: #f59e0b;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .review-text {
+      margin: 0;
+      color: #374151;
+      font-size: 0.95rem;
+    }
+
+    .reviewer {
+      font-size: 0.9rem;
+    }
+
+    .reviewer strong {
+      display: block;
+      color: var(--text-dark);
+    }
+
+    .reviewer span {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    /* Contact / Quote */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-info {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+    }
+
+    .contact-info h3 {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+    }
+
+    .contact-info p {
+      margin: 0 0 24px;
+      color: var(--text-light-muted);
+      font-size: 0.95rem;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 16px;
+      font-size: 0.94rem;
+    }
+
+    .info-item strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+      margin-bottom: 2px;
+    }
+
+    .form-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .demo-banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 0.86rem;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1f2937;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
+      background: #ffffff;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .field textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-success {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      font-size: 0.92rem;
+    }
+
+    .form-success.visible {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark);
+      color: var(--text-light-muted);
+      padding: 46px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    footer h4 {
+      margin: 0 0 10px;
+      color: #ffffff;
+      font-size: 0.96rem;
+    }
+
+    footer p,
+    footer li {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 20px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .services-grid,
+      .features-grid,
+      .reviews-grid,
+      .contact-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 52px 0 60px;
+      }
+
+      .hero-card {
+        max-width: 520px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      section {
+        padding: 58px 0;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #0f141c;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 20px 20px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px 4px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .nav-links .nav-cta {
+        margin-top: 12px;
+        border-bottom: none;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .form-card,
+      .contact-info {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="BrightWave Mobile Detailing Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+        </span>
+        <span>BrightWave <span style="font-weight:500;color:#93c5fd;">Detailing</span></span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-primary nav-cta">Get Free Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">Serving Boise, Meridian &amp; Eagle, ID</div>
+          <h1>Showroom Shine, Right in Your Driveway</h1>
+          <p class="hero-sub">
+            Skip the waiting room. BrightWave Mobile Detailing brings deep interior cleaning,
+            hand wash, and protective wax directly to your home or workplace across the Treasure Valley.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:+15552345678" class="btn btn-primary">Call (555) 234-5678</a>
+            <a href="#contact" class="btn btn-outline-light">Request Free Quote</a>
+          </div>
+          <div class="hero-meta">
+            <span>&#9733; 5.0 Sample Rating</span>
+            <span>&#10003; Self-Contained Water &amp; Power</span>
+            <span>&#10003; Eco-Safe Products</span>
+          </div>
+        </div>
+
+        <!-- Inline SVG Visual (No external image required; replace with <img src="./hero-car.jpg" alt="..."> anytime) -->
+        <div class="hero-card" aria-label="Detailing service overview card">
+          <svg viewBox="0 0 420 210" width="100%" role="img" aria-label="Stylized car silhouette illustration with shine accents">
+            <defs>
+              <linearGradient id="carGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b82f6" />
+                <stop offset="100%" stop-color="#1d4ed8" />
+              </linearGradient>
+              <linearGradient id="glassGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.4" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="420" height="210" rx="14" fill="#0b111b" />
+            <ellipse cx="210" cy="166" rx="156" ry="14" fill="#2563eb" fill-opacity="0.22" />
+            <!-- Car Body -->
+            <path d="M58 136 L74 102 C82 88 100 82 122 80 L158 58 C176 48 206 46 244 48 L286 58 C306 64 318 76 326 88 L354 98 C366 104 372 118 370 134 L366 144 C364 148 360 150 354 150 L68 150 C60 150 56 144 58 136 Z" fill="url(#carGrad)" />
+            <!-- Windows -->
+            <path d="M132 84 L164 63 C180 56 206 54 236 56 L236 86 Z" fill="url(#glassGrad)" />
+            <path d="M244 56 L278 64 C294 68 304 78 310 86 L244 86 Z" fill="url(#glassGrad)" />
+            <!-- Headlight Glow -->
+            <ellipse cx="360" cy="116" rx="10" ry="6" fill="#fef08a" opacity="0.95" />
+            <!-- Body Reflection Highlight -->
+            <path d="M110 108 Q210 96 320 112" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7" />
+            <!-- Wheels -->
+            <circle cx="122" cy="148" r="24" fill="#0f172a" stroke="#64748b" stroke-width="4" />
+            <circle cx="122" cy="148" r="10" fill="#cbd5e1" />
+            <circle cx="302" cy="148" r="24" fill="#0f172a" stroke="#64748b" stroke-width="4" />
+            <circle cx="302" cy="148" r="10" fill="#cbd5e1" />
+            <!-- Sparkles -->
+            <path d="M98 44 L101 54 L111 57 L101 60 L98 70 L95 60 L85 57 L95 54 Z" fill="#38bdf8" />
+            <path d="M336 34 L338 41 L345 43 L338 45 L336 52 L334 45 L327 43 L334 41 Z" fill="#e0f2fe" />
+            <path d="M214 26 L216 32 L222 34 L216 36 L214 42 L212 36 L206 34 L212 32 Z" fill="#60a5fa" />
+          </svg>
+
+          <div class="hero-card-stats">
+            <div>
+              <div class="stat-num">2–4 hr</div>
+              <div class="stat-label">Average Detail</div>
+            </div>
+            <div>
+              <div class="stat-num">At Home</div>
+              <div class="stat-label">Or Workplace</div>
+            </div>
+            <div>
+              <div class="stat-num">7 Days</div>
+              <div class="stat-label">Flexible Booking</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Packages &amp; Sample Pricing</span>
+          <h2>Simple, Transparent Detailing Packages</h2>
+          <p>Choose the level of care your vehicle needs. No hidden fees — exact quote confirmed before we start.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Card 1 -->
+          <article class="price-card">
+            <h3>Interior Detail</h3>
+            <p class="price-desc">Deep refresh for seats, carpets, dash, and cabin surfaces.</p>
+            <div class="price-amount">
+              <strong>$149</strong>
+              <span>starting price</span>
+            </div>
+            <ul class="check-list">
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Full vacuum (seats, carpets &amp; trunk)
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Steam clean &amp; interior wipe-down
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Leather conditioning or cloth shampoo
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Streak-free interior glass &amp; mirrors
+              </li>
+            </ul>
+            <button type="button" class="btn btn-outline-dark" data-package="Interior Detail ($149+)">
+              Request Interior Quote
+            </button>
+          </article>
+
+          <!-- Card 2 (Featured) -->
+          <article class="price-card featured">
+            <span class="popular-tag">Most Popular</span>
+            <h3>Full Detail Package</h3>
+            <p class="price-desc">Complete inside-and-out restoration for daily drivers &amp; SUVs.</p>
+            <div class="price-amount">
+              <strong>$229</strong>
+              <span>starting price</span>
+            </div>
+            <ul class="check-list">
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Everything in Interior Detail
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Everything in Exterior Wash &amp; Wax
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Door jambs, vents &amp; cupholder deep clean
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                3-month sealant shine &amp; tire dressing
+              </li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-package="Full Detail Package ($229+)">
+              Request Full Detail Quote
+            </button>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="price-card">
+            <h3>Exterior Wash &amp; Wax</h3>
+            <p class="price-desc">Safe hand wash and protective gloss against Idaho sun and road dust.</p>
+            <div class="price-amount">
+              <strong>$119</strong>
+              <span>starting price</span>
+            </div>
+            <ul class="check-list">
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Foam pre-soak &amp; two-bucket hand wash
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Bug, tar &amp; light road grime removal
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Wheels, barrels &amp; tire shine finish
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Protective carnauba spray wax coat
+              </li>
+            </ul>
+            <button type="button" class="btn btn-outline-dark" data-package="Exterior Wash & Wax ($119+)">
+              Request Exterior Quote
+            </button>
+          </article>
+        </div>
+
+        <p class="price-note">
+          Sample prices shown for sedans. Larger SUVs, trucks, vans, and heavy pet hair removal may add $20–$60.
+        </p>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="soft-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Why BrightWave</span>
+          <h2>Easy, Careful Service Built Around Your Schedule</h2>
+          <p>We treat every vehicle like our own and make getting a spotless car effortless.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <h3>We Come to You</h3>
+            <p>No drop-offs or waiting lines. Keep working or relaxing at home while we detail your vehicle in your driveway or office parking lot.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+            </div>
+            <h3>Eco-Friendly Products</h3>
+            <p>Biodegradable, pH-neutral soaps and interior cleaners that are tough on dirt and safe for kids, pets, and your vehicle's paint.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <h3>Satisfaction Guarantee</h3>
+            <p>We do a full walk-around inspection with you before wrapping up. If we miss a spot, we fix it right then and there.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Sample Testimonials</span>
+          <h2>What Boise Drivers Say</h2>
+          <p>Sample customer feedback displayed to illustrate the layout of a local service website.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">
+                “My SUV looked brand new after two years of hiking trips and dog hair. They showed up right on time in Meridian and didn't miss a single vent.”
+              </p>
+            </div>
+            <div class="reviewer">
+              <strong>Hannah M.</strong>
+              <span>Full Detail Package &middot; Meridian, ID</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">
+                “Super convenient having them wash and wax my truck in the driveway while I worked from home. Paint is glossy and water beads right off.”
+              </p>
+            </div>
+            <div class="reviewer">
+              <strong>David R.</strong>
+              <span>Exterior Wash &amp; Wax &middot; Boise, ID</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">
+                “Friendly communication, upfront pricing, and the coffee stains on my cloth seats are completely gone. Definitely booking again before winter.”
+              </p>
+            </div>
+            <div class="reviewer">
+              <strong>Claire T.</strong>
+              <span>Interior Detail &middot; Eagle, ID</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Quote Form -->
+    <section id="contact" class="soft-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Free Quote</span>
+          <h2>Ready for a Fresh, Clean Ride?</h2>
+          <p>Tell us about your vehicle and we will reply with your exact quote and available times.</p>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="contact-info">
+            <h3>Get in Touch</h3>
+            <p>Prefer text or email? Reach out directly and we usually respond within a few hours.</p>
+            <div class="info-list">
+              <div class="info-item">
+                <strong>Phone (Demo)</strong>
+                <a href="tel:+15552345678">(555) 234-5678</a>
+              </div>
+              <div class="info-item">
+                <strong>Email (Demo)</strong>
+                hello@brightwavedetailing-demo.com
+              </div>
+              <div class="info-item">
+                <strong>Hours</strong>
+                Mon–Sat: 8:00 AM – 6:00 PM<br />
+                Sunday: 9:00 AM – 4:00 PM
+              </div>
+              <div class="info-item">
+                <strong>Service Area</strong>
+                Boise, Meridian, Eagle, Garden City &amp; Nampa, ID
+              </div>
+            </div>
+          </aside>
+
+          <div class="form-card">
+            <div class="demo-banner">
+              <strong>Demo Form Notice:</strong> This is a concept/portfolio website. Submitting this form runs a local preview confirmation only and does not send real emails.
+            </div>
+
+            <form id="quoteForm" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="name">Full Name *</label>
+                  <input id="name" name="name" type="text" placeholder="e.g. Jordan Smith" required />
+                </div>
+                <div class="field">
+                  <label for="phone">Phone Number *</label>
+                  <input id="phone" name="phone" type="tel" placeholder="(208) 555-0199" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="vehicle">Vehicle Type</label>
+                  <select id="vehicle" name="vehicle">
+                    <option value="Sedan / Coupe">Sedan / Coupe</option>
+                    <option value="SUV / Crossover">SUV / Crossover</option>
+                    <option value="Pickup Truck">Pickup Truck</option>
+                    <option value="Van / Minivan">Van / Minivan</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="service">Service Needed</label>
+                  <select id="service" name="service">
+                    <option value="Full Detail Package ($229+)">Full Detail Package ($229+)</option>
+                    <option value="Interior Detail ($149+)">Interior Detail ($149+)</option>
+                    <option value="Exterior Wash & Wax ($119+)">Exterior Wash &amp; Wax ($119+)</option>
+                    <option value="Not Sure — Advise Me">Not Sure — Advise Me</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="message">Message / Notes (Optional)</label>
+                <textarea id="message" name="message" placeholder="Tell us about pet hair, stains, preferred day, or your neighborhood..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Request Free Quote (Demo)
+              </button>
+
+              <div id="formSuccess" class="form-success" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>BrightWave Mobile Detailing</h4>
+          <p>
+            Convenient, eco-friendly mobile auto detailing brought right to your driveway across
+            Boise and the Treasure Valley.
+          </p>
+        </div>
+        <div>
+          <h4>Hours</h4>
+          <ul>
+            <li>Mon–Sat: 8:00 AM – 6:00 PM</li>
+            <li>Sun: 9:00 AM – 4:00 PM</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Service Area</h4>
+          <ul>
+            <li>Boise &amp; Meridian, ID</li>
+            <li>Eagle, Garden City &amp; Nampa, ID</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> BrightWave Mobile Detailing.</span>
+        <span>Demo / Concept Website — Built as a sample portfolio project.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Package button pre-selection
+    const serviceSelect = document.getElementById("service");
+    const nameInput = document.getElementById("name");
+
+    document.querySelectorAll("[data-package]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const chosen = button.getAttribute("data-package");
+        if (chosen) {
+          serviceSelect.value = chosen;
+        }
+        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => nameInput.focus(), 450);
+      });
+    });
+
+    // Demo quote form submission handler
+    const quoteForm = document.getElementById("quoteForm");
+    const formSuccess = document.getElementById("formSuccess");
+
+    quoteForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nameVal = document.getElementById("name").value.trim();
+      const phoneVal = document.getElementById("phone").value.trim();
+      const vehicleVal = document.getElementById("vehicle").value;
+      const serviceVal = document.getElementById("service").value;
+
+      if (!nameVal || !phoneVal) {
+        formSuccess.classList.remove("visible");
+        alert("Please enter your full name and phone number.");
+        return;
+      }
+
+      formSuccess.textContent =
+        "Demo received! Thanks, " +
+        nameVal +
+        ". Your sample request for " +
+        serviceVal +
+        " (" +
+        vehicleVal +
+        ") was simulated locally. No real message was sent.";
+      formSuccess.classList.add("visible");
+      quoteForm.reset();
+    });
+
+    // Keep footer copyright year current
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
