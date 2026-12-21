@@ -1,5 +1,156 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en">    /* Price Calculator & Action Buttons */
+    .calc-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1f2937;
+    }
+
+    .addon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .addon-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: #1f2937;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .addon-chip:has(input:checked) {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+
+    .addon-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .addon-chip input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .addon-price {
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .calc-summary {
+      background: linear-gradient(135deg, #0f141c 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 6px 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .calc-summary-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+    }
+
+    .calc-breakdown {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      overflow-wrap: anywhere;
+    }
+
+    .calc-total {
+      font-size: 2.15rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .action-buttons {
+      display: grid;
+      gap: 10px;
+    }
+
+    .btn-sms {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    .btn-sms:hover {
+      background: #047857;
+    }
+
+    .sms-hint {
+      margin: 8px 0 0;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.91rem;
+      overflow-wrap: anywhere;
+    }
+
+    .form-status.visible {
+      display: block;
+    }
+
+    .form-status.success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .form-status.error {
+      background: #fef2f2;
+      border: 1px solid #ef4444;
+      color: #991b1b;
+    }
+
+    @media (max-width: 720px) {
+      .addon-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-total {
+        font-size: 1.9rem;
+      }
+    }
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
